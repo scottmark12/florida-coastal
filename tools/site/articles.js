@@ -40,7 +40,12 @@ async function load() {
 }
 
 // Links written as #town-ID / #article-ID in the admin become page links.
-const pageBody = b => String(b || '').replace(/href="#town-([a-z0-9-]+)"/g, 'href="towns/$1.html"').replace(/href="#article-([a-z0-9-]+)"/g, 'href="articles/$1.html"');
+// Drafts written for the admin use full site addresses that open in a new tab; on the site they are
+// plain page links like every other article.
+const pageBody = b => String(b || '')
+  .replace(/href="#town-([a-z0-9-]+)"/g, 'href="towns/$1.html"').replace(/href="#article-([a-z0-9-]+)"/g, 'href="articles/$1.html"')
+  .replace(/href="https:\/\/(?:www\.)?floridacoastal\.co\/(towns|articles)\/([a-z0-9-]+?)(?:\.html)?"(\s+target="_blank")?(\s+rel="[^"]*")?/g, 'href="$1/$2.html"')
+  .replace(/(src|srcset)="https:\/\/(?:www\.)?floridacoastal\.co\/(img\/)/g, '$1="$2');
 
 function townName(ROOT, t) {
   const f = path.join(ROOT, 'src', 'towns', t + '.html');
