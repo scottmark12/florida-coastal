@@ -73,7 +73,7 @@ built pages and is kept for the record only.
 
 ## Shared files outside src (Nov 12 2026)
 - `assets/fc-header.css`: the desktop header style every redesign page shares (logo size, left edge, quiz button). Listed in `manifest.json`, so the build versions it.
-- `assets/articles-v3.js` and `assets/articles-v3.css`: the magazine layout of `articles/index.html`. They draw from the same `ARTICLES` list as the app, so a new article (tools/add_article.py) shows up without edits.
+- `assets/articles-v3.js` and `assets/articles-v3.css`: the magazine layout of `articles/index.html`. They draw from the same `ARTICLES` list as the app, so a new article shows up without edits. The build (tools/site/articles.js) writes the page and the data from the database.
 - `img/fc-favicon.svg` (white mark on dark tab bars, logo blue on light), `img/fc-favicon.png`, `img/fc-favicon-180.png`.
 - `tools/town_swap.py` and `tools/town_swap_pages.py` were the one time Nov 12 town list change (6 added, 6 merged). Kept for the record; do not rerun.
 

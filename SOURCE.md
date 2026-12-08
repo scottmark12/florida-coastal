@@ -3,7 +3,7 @@
 **This repo is the source of truth for floridacoastal.co.** Vercel deploys whatever is on `main`.
 
 > **The tool pages and the 167 town pages are built from `src/` by Vercel on every push and are not in
-> git.** Read `CLAUDE.md` first. This file covers the pages still edited in place: articles, area
+> git.** Read `CLAUDE.md` first. This file covers the pages still edited in place: area
 > pages, About, Scoring, Privacy and the other static pages, and the old app bundle they no longer load.
 
 The site was first generated from a single file, `site.html`, by `build.js`. That file is retired as of Oct 29, 2026. Every change since Oct 21 was made here directly, so `site.html` is weeks behind. **Never rebuild the site from `site.html` or any old `build.js` / `build_site.js`.** It would wipe out the live design, copy, photos, email capture and town page changes.
@@ -18,7 +18,7 @@ The site was first generated from a single file, `site.html`, by `build.js`. Tha
 - **After editing either file:** run `python3 tools/rehash.py` to rename them by content hash and repoint every page.
 - **If page markup changed:** run `python3 tools/prerender.py <pages>` so the saved HTML matches what the app renders. Use `"index.html?hero=a"` for the home page (the hero A/B test would otherwise pick a variant at random).
 - **New photos** need three files: `img/x.jpg`, `img/w/x.webp` (1600 wide) and `img/w/m/x.webp` (800 wide). The app swaps the jpg for the webp versions.
-- **New articles:** `python3 tools/add_article.py`.
+- **Articles:** not files any more. They are written and published in the admin and built from the database (see `CLAUDE.md`).
 
 ## Change log
 

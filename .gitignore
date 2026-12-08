@@ -15,3 +15,7 @@ __pycache__/
 /assets/v3/
 /dist/
 tools/site/node_modules/
+
+# Articles are built from the database (tools/site/articles.js). Never commit these.
+/articles/
+/assets/articles-data.*.js

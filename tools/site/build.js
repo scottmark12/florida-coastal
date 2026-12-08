@@ -32,6 +32,7 @@ const OUT = path.join(DEST, 'assets', 'v3');
 const { PAGES } = require('./pages');
 const images = require('./images');
 const towns = require('./towns');
+const articles = require('./articles');
 
 const h10 = s => crypto.createHash('sha1').update(s).digest('hex').slice(0, 10);
 const write = (p, s) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, s); };
@@ -144,6 +145,10 @@ async function main() {
   const townTpl = read(path.join(SRC, 'templates', 'town.html'));
   for (const f of fs.readdirSync(path.join(SRC, 'towns')).sort()) { write(path.join(DEST, 'towns', f), await fill(towns.partner(towns.render(path.join(SRC, 'towns', f), townTpl), f.replace(/\.html$/, '')), 'towns/' + f)); n++; }
   if (n !== Object.keys(PAGES).length + 167) throw new Error(`built ${n} pages, expected ${Object.keys(PAGES).length + 167}`);
+  // Articles come from the database (tools/site/articles.js). A public build (Vercel) must have them;
+  // a local build without network or FC_ARTICLES_FILE leaves the article files alone.
+  if (DIST || process.env.FC_ARTICLES_FILE) await articles.build(ROOT, DEST);
+  else { try { await articles.build(ROOT, DEST); } catch (e) { console.warn('articles skipped in this local build: ' + e.message); } }
   if (OUTARG) { console.log(`built ${n} pages into ${DEST}${DIST ? ' with the rest of the public site' : ''} (repo not touched)`); return; }
   // Swap: new assets/v3 in, then every page. Nothing in the site was touched before this point.
   const live = path.join(ROOT, 'assets', 'v3'), old = live + '.old';
