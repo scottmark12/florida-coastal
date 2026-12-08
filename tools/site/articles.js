@@ -193,7 +193,8 @@ async function build(ROOT, DEST) {
   listed.sort((x, y) => (ord(x) < 0 || ord(y) < 0) ? (ord(x) < 0 && ord(y) < 0 ? y.date.localeCompare(x.date) : ord(x) < 0 ? -1 : 1) : ord(x) - ord(y));
   const data = listed.map(a => {
     const keep = a.unchanged && a.snapshot && a.snapshot.data ? a.snapshot.data : {};
-    if (keep.id === a.id) return keep; // the entry exactly as it was on Dec 7
+    // The entry exactly as it was on Dec 7 (the database sorts object keys, so put them back in order).
+    if (keep.id === a.id) return { id: keep.id, date: keep.date, cat: keep.cat, img: keep.img, title: keep.title, dek: keep.dek, kicker: keep.kicker, body: keep.body };
     return { id: a.id, date: keep.date || a.date, cat: keep.cat || a.cat, img: keep.img || a.img, title: a.title, dek: a.dek || '',
       kicker: keep.kicker || a.kicker || a.cat, body: pageBody(a.body).replace(/\n{3,}/g, '\n\n') };
   });
