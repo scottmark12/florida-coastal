@@ -164,6 +164,20 @@ function indexMarkup(ROOT, data) {
   return h.replace('<section class="ax">', `<section class="ax" data-n="${data.length}">`).replace(/<(circle|path)([^>]*?)\/>/g, '<$1$2></$1>');
 }
 
+// Home page "Read up before you move" cards (Dec 14 2026): always the newest published articles, the
+// newest as the big card and the next four beside it. Fills <!--home-articles-->...<!--/home-articles-->
+// in the built index.html; a build without articles keeps the cards written in src/pages/index.html.
+function homeArticles(ROOT, list) {
+  const day = iso => { const d = new Date(iso + 'T12:00:00Z'); return `${d.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' })} ${d.getUTCDate()}, ${d.getUTCFullYear()}`; };
+  const photo = img => { const st = stemOf(img); for (const p of [`img/c/m/${st}.webp`, `img/w/m/${st}.webp`]) if (fs.existsSync(path.join(ROOT, p))) return p; return null; };
+  const picks = list.filter(a => a.listed !== false && photo(a.img)).sort((x, y) => y.date.localeCompare(x.date) || String(y.published_on || '').localeCompare(String(x.published_on || ''))).slice(0, 5);
+  if (picks.length < 5) return null;
+  const [lead, ...rest] = picks;
+  const t = a => `<time class="cg-dt" datetime="${a.date}">${day(a.date)}</time>`;
+  return `<a class="cg-lead" href="articles/${lead.id}.html"><div class="cg-ph"><img src="${photo(lead.img)}" alt="" loading="lazy" decoding="async"></div><div class="cg-lb"><b>${esc(lead.title)}</b>${t(lead)}<span class="cg-go">Read it →</span></div></a>` +
+    `<div class="cg-row">` + rest.map(a => `<a class="cg-c" href="articles/${a.id}.html"><div class="cg-ph"><img src="${photo(a.img)}" alt="" loading="lazy" decoding="async"></div><b>${esc(a.title)}</b>${t(a)}</a>`).join('') + `</div>`;
+}
+
 async function build(ROOT, DEST) {
   const rows = await load();
   if (!Array.isArray(rows) || rows.length < MIN_ARTICLES) throw new Error(`only ${Array.isArray(rows) ? rows.length : 0} published articles came back from Supabase; refusing to build`);
@@ -231,8 +245,16 @@ async function build(ROOT, DEST) {
   if (newLines.length) ll.splice(firstArt < 0 ? ll.length : firstArt, 0, ...newLines);
   write('llms.txt', ll.join('\n'));
 
+  // Home page cards: newest articles first.
+  const home = out('index.html'), cards = homeArticles(ROOT, done);
+  if (cards && fs.existsSync(home)) {
+    const h = read(home), re = /<!--home-articles-->[\s\S]*?<!--\/home-articles-->/;
+    if (!re.test(h)) throw new Error('index.html has no <!--home-articles--> block for the newest articles');
+    fs.writeFileSync(home, h.replace(re, () => cards));
+  }
+
   console.log(`articles: ${done.length} pages (${kept.length} as moved, ${fresh.length} made fresh)${skipped.length ? `, ${skipped.length} skipped` : ''}, data ${dataPath}`);
   return done.length;
 }
 
-module.exports = { build, render, indexMarkup, pageBody };
+module.exports = { build, homeArticles, render, indexMarkup, pageBody };
