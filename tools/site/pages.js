@@ -8,6 +8,7 @@ module.exports = {
     'quiz-results.html': 'results',
     'compare.html': 'compare',
     'shortlist.html': 'shortlist',
+    'vibe-matchers.html': 'vibe-matchers',
     'towns/index.html': 'beach-towns',
   },
   isTownPage: f => /-v3\.html$/.test(f),
