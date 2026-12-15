@@ -68,18 +68,27 @@ function slRender(){
  $('sl').innerHTML=`<div class="slh"><div class="slh-eb"><span>${T.length} beach towns · ${SLC.length} priorities</span><span class="sl-rb">${S.pinState?`<button class="sl-reset" id="slquiz"${slAtQuiz()?' disabled':''}>↺ My quiz answers</button>`:''}<button class="sl-reset" id="slreset"${slAnySet()||S.slPc?'':' disabled'}>${S.pinState?'Clear':'↺ Reset'}</button></span></div><h2>What matters to you?</h2></div>
  <div id="sltop"></div>${slWhere()}<div class="sl2-grp">${slRow('sl-pace','pace','Quiet or lively',slWord2('pace',S.sl.pace),S.sl.pace,0,100,25,S.sl.pace!==50,slEnds('pace'))}${slRow('sl-bud','bud','Budget',LK.BUDW[bv],bv,0,5,1,bv>0,'')}</div>
  <div class="sl2-list">${SL_CORE.concat(SL_MORE).map(r2).join('')}</div>
- <div class="sl-mail"${(()=>{try{return localStorage.getItem('fc-mail')?' style="display:none"':''}catch(e){return ''}})()}><b>Email me these 5 towns</b><div><input id="slmail" type="email" placeholder="you@example.com" autocomplete="email"><button id="slsend">Send them</button></div><p id="slmsg"></p></div>
- <div class="sl-quiz"><a href="find-your-mile.html">See your top 5 towns</a><p>Rather answer 8 quick questions? We'll match you.</p></div>`;
+ <div class="sl-quiz"><button type="button" id="sltop5">See your top 5 towns</button></div>`;
  $('sl').querySelectorAll('input[type=range]').forEach(i=>{const row=i.closest('.sl2');let ht;const on=()=>{clearTimeout(ht);row.classList.add('act')},off=()=>{clearTimeout(ht);ht=setTimeout(()=>row.classList.remove('act'),900)};i.addEventListener('pointerdown',on);i.addEventListener('pointerup',off);i.addEventListener('pointercancel',off);i.addEventListener('focus',on);i.addEventListener('blur',off);i.addEventListener('keyup',off)});$('sl').querySelectorAll('input[type=range]').forEach(i=>i.oninput=()=>{i.closest('.sl2').classList.add('act');const k=i.dataset.slk,raw=+i.value,v=k=='bud'||k=='pace'?raw:SNAP[raw],min=+i.min,max=+i.max;i.style.setProperty('--p',(raw-min)/(max-min)*100+'%');i.style.setProperty('--lo',Math.min(50,v)+'%');i.style.setProperty('--hi',Math.max(50,v)+'%');let w,on;
   if(k=='bud'){S.slBud=v==0?null:5-v;S.sl.afford=LK.BUDSET[v][1];w=LK.BUDW[v];on=v>0}else{S.sl[k]=v;w=slWord2(k,v);on=slOn(k,v)}
   const row=i.closest('.sl2');row.classList.toggle('set',on);row.querySelector('output').textContent=w;i.setAttribute('aria-valuetext',w);$('slreset').disabled=!(slAnySet()||S.slPc);score()});
  $('slwhere').onchange=e=>{const v=e.target.value;if(v.startsWith('r:')){const r=LK.REGIONS.find(r=>r.id==v.slice(2));S.slPr=r.id;S.slPc=R7OF[r.id]}else{S.slPc=v||null;S.slPr=null}$('slreset').disabled=!(slAnySet()||S.slPc);score()};
  $('slreset').onclick=slReset;if($('slquiz'))$('slquiz').onclick=slQuiz;
- $('slsend').onclick=()=>{const e=$('slmail').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){$('slmail').style.borderColor='#B3261E';$('slmail').focus();return}
-  const top=S.top.slice(0,5).map(id=>T.find(t=>t.id==id));
-  FC.lead({kind:'matches',email:e,matches:top.map((t,i)=>({id:t.id,name:t.n,rank:i+1})),message:('Slider Map top 5: '+top.map(t=>t.n).join(', ')+'\n'+shareURL()).slice(0,2000)})
-   .then(r=>{$('slmsg').textContent=r&&r.preview?'Preview: saved as a test, no email sent.':`On its way to ${e}.`}).catch(()=>{$('slmsg').textContent=FC.LIVE?"That didn't send. Check your connection and try again.":'Preview only: this works once the new site is live. Nothing was sent.'})};
+ $('sltop5').onclick=slTop5;
  score(true)}
+/* Dec 15: "See your top 5 towns" shows the slider's own top 5 with one email box; it saves the same matches lead as the quiz, so the top 5 email and 8-page PDF go out */
+const SLCOAST={panhandle:'Panhandle',gulf:'Gulf Coast',keys:'Florida Keys',atlantic:'Atlantic Coast'};
+function slTop5(){const L=slRank().slice(0,5);if(!L.length)return;const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ $('sl').innerHTML=`<div class="slh"><div class="slh-eb"><span><button type="button" class="sl-reset" id="sl5back">← Back to sliders</button></span></div><h2>Your top 5 towns</h2></div>
+ <div class="sl5">${L.map((t,i)=>{const w=slFitWord(fitSl(t),fitSl(L[0]),i);return `<a class="sl5t" href="towns/${t.id}.html"><img src="${esc(t.img)}" alt="" loading="lazy"><span><em>${w?esc(w):'&nbsp;'}</em><b>${i+1} ${esc(t.n)}</b><small>${esc(SLCOAST[t.c]||'')}${t.p?' · typical home '+esc(t.p):''}</small></span></a>`}).join('')}</div>
+ <form class="sl-mail" id="sl5form" novalidate><b>Email me my Free 8 Page report</b><div><input id="slmail" type="email" placeholder="you@example.com" autocomplete="email" aria-label="Your email"><button id="slsend" type="submit">Send it</button></div><p id="slmsg">8-page Shortlist PDF, like the quiz report.</p></form>`;
+ $('sl5back').onclick=slRender;
+ $('sl5form').onsubmit=ev=>{ev.preventDefault();const e=$('slmail').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){$('slmail').style.borderColor='#B3261E';$('slmail').focus();return}
+  $('slsend').disabled=true;
+  FC.lead({kind:'matches',email:e,matches:L.map((t,i)=>({id:t.id,name:t.n,rank:i+1})),message:('Slider Map top 5: '+L.map(t=>t.n).join(', ')+'\n'+shareURL()).slice(0,2000)})
+   .then(r=>{$('sl5form').outerHTML=`<div class="sl-mail sl-done"><b>Your Shortlist is on its way.</b><p>${r&&r.preview?'Preview: saved as a test, no email sent.':'We are sending your five towns, with the full report attached as a PDF, to <b>'+esc(e)+'</b>.'}</p><p>Questions about any of these? Just reply to the email. We read every message.</p></div>`})
+   .catch(()=>{$('slsend').disabled=false;$('slmsg').textContent=FC.LIVE?"That didn't send. Check your connection and try again.":'Preview only: this works once the new site is live. Nothing was sent.'})};
+ $('res').scrollTop=0}
 function slReset(){SLC.forEach(([k])=>S.sl[k]=slDef(k));S.slBud=null;S.slPc=null;S.slPr=null;closePop();slRender()}
 function score(first){
  const R=slRank(),L=R.slice(0,5);S.top=R.slice(0,15).map(t=>t.id);S.F=fitSl;S.best=R.length?fitSl(R[0]):1;S.tie=L.length>1&&S.best-fitSl(L[1])<=.01;slCar(L);setTimeout(slPill,0);
