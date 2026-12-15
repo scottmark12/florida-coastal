@@ -81,7 +81,7 @@ const SLCOAST={panhandle:'Panhandle',gulf:'Gulf Coast',keys:'Florida Keys',atlan
 function slTop5(){const L=slRank().slice(0,5);if(!L.length)return;const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  $('sl').innerHTML=`<div class="slh"><div class="slh-eb"><span><button type="button" class="sl-reset" id="sl5back">← Back to sliders</button></span></div><h2>Your top 5 towns</h2></div>
  <div class="sl5">${L.map((t,i)=>{const w=slFitWord(fitSl(t),fitSl(L[0]),i);return `<a class="sl5t" href="towns/${t.id}.html"><img src="${esc(t.img)}" alt="" loading="lazy"><span><em>${w?esc(w):'&nbsp;'}</em><b>${i+1} ${esc(t.n)}</b><small>${esc(SLCOAST[t.c]||'')}${t.p?' · typical home '+esc(t.p):''}</small></span></a>`}).join('')}</div>
- <form class="sl-mail" id="sl5form" novalidate><b>Email me my full report</b><div><input id="slmail" type="email" placeholder="you@example.com" autocomplete="email" aria-label="Your email"><button id="slsend" type="submit">Send it</button></div><p id="slmsg">8-page Shortlist PDF, like the quiz report.</p></form>`;
+ <form class="sl-mail" id="sl5form" novalidate><b>Email me my Free 8 Page report</b><div><input id="slmail" type="email" placeholder="you@example.com" autocomplete="email" aria-label="Your email"><button id="slsend" type="submit">Send it</button></div><p id="slmsg">8-page Shortlist PDF, like the quiz report.</p></form>`;
  $('sl5back').onclick=slRender;
  $('sl5form').onsubmit=ev=>{ev.preventDefault();const e=$('slmail').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){$('slmail').style.borderColor='#B3261E';$('slmail').focus();return}
   $('slsend').disabled=true;
