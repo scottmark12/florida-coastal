@@ -3,6 +3,7 @@
 .cx .ey{font-size:13.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#5A6B6E;margin:0 0 10px}
 .cx h1{font-size:56px;font-weight:500;letter-spacing:-.02em;line-height:1.05;margin:0}
 .cx .lede{font-size:18px;color:#3E4F52;margin:14px 0 0;max-width:620px;line-height:1.5}
+.cx .cx-hint{font-size:16px;color:#5A6B6E;margin-top:6px}
 .cx h2{font-size:34px;font-weight:500;letter-spacing:-.02em;margin:0}
 .grid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:28px}.grid>.lab{grid-column:1/-1;margin-bottom:10px}.stick em{display:none}
 .heads{margin-top:44px;align-items:start}
