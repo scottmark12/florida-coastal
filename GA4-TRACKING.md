@@ -19,6 +19,10 @@ No email, phone, name, free-form message, quiz answers, or database/session iden
 
 Confirmed in GA4 Admin → Events on November 14, 2026: `quiz_complete` and `generate_lead` are both marked as key events, counted once per event, with no default monetary value. The website already sends these coded events; no URL-based derived event rule was created. Existing key-event definitions were retained. The OpenSEO connector exposes read access only; settings were applied in the authenticated Analytics UI.
 
+## Social short links
+
+`/yt`, `/ig` and `/fb` (in `vercel.json`) redirect to the homepage with `utm_source=youtube|instagram|facebook`, `utm_medium=social`, `utm_campaign=shortlink`. In GA4: Reports > Acquisition > Traffic acquisition, by Session source / medium. The redirects are temporary (307) on purpose, so browsers do not cache them and the destination can change later.
+
 ## Reporting baseline and provisional target
 
 Exclude *.vercel.app hostnames when reviewing historical reports. Do not delete historical visits or pretend their measurement rules matched today's setup. Property dates use America/Chicago; the redesign source commit was November 13 at 3:31 p.m. Pacific.
