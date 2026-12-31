@@ -986,7 +986,7 @@
       "afford"
     ],
     "b": "A laid back Gulf town with a small old downtown and beaches on Manasota Key, known for shark teeth.",
-    "img": "../img/c/englewood.webp",
+    "img": "../img/c/englewood-beach.webp",
     "p": "$375K",
     "m": 190
   },
@@ -1188,7 +1188,7 @@
       "walk"
     ],
     "b": "A small harbor town with brick streets, a waterfront Harborwalk and sailboat canals that lead to the Gulf.",
-    "img": "../img/c/punta-gorda.webp",
+    "img": "../img/c/punta-gorda-harborwalk.webp",
     "p": "$588K",
     "m": 272
   },
@@ -2662,7 +2662,7 @@
       "walk"
     ],
     "b": "An old Florida village on Gasparilla Island, reached by a toll causeway, where golf carts get you around and tarpon fishing is the big draw.",
-    "img": "../img/c/boca-grande.webp",
+    "img": "../img/c/boca-grande-lighthouse.webp",
     "p": "$3.7M",
     "m": 3700
   },

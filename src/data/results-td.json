@@ -509,7 +509,7 @@
     "r": "Southwest Florida",
     "p": "$375K",
     "b": "A laid back Gulf town with a small old downtown and beaches on Manasota Key, known for shark teeth.",
-    "img": "img/c/englewood.webp",
+    "img": "img/c/englewood-beach.webp",
     "pk": "house",
     "pc": "$190K"
   },
@@ -613,7 +613,7 @@
     "r": "Southwest Florida",
     "p": "$588K",
     "b": "A small harbor town with brick streets, a waterfront Harborwalk and sailboat canals that lead to the Gulf.",
-    "img": "img/c/punta-gorda.webp",
+    "img": "img/c/punta-gorda-harborwalk.webp",
     "pk": "house",
     "pc": "$272K"
   },
@@ -1416,7 +1416,7 @@
     "r": "Southwest Florida",
     "p": "$3.7M",
     "b": "An old Florida village on Gasparilla Island, reached by a toll causeway, where golf carts get you around and tarpon fishing is the big draw.",
-    "img": "img/c/boca-grande.webp",
+    "img": "img/c/boca-grande-lighthouse.webp",
     "pk": "home"
   },
   "pompano-beach": {
